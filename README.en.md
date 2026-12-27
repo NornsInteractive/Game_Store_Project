@@ -26,7 +26,7 @@ Use a different disposable file than the checked-in `database/store.db`, then ru
 npm run dev
 ```
 
-Open http://localhost:3000. A newly empty database is seeded automatically. Browse a fictional sample listing/detail and register/comment with a disposable user; no actual payment or order is made. The historical default admin credential described in the [Chinese guide](README.md) is **local demo only**, never a production credential. `npm run seed` resets data: run it only with a confirmed disposable database, never against existing real records. Do not publish databases containing real personal information, session data or unauthorized assets.
+Open http://localhost:3000. A newly empty database is seeded automatically. Browse a fictional sample listing/detail and register/comment with a disposable user; no actual payment or order is made. The seed script creates a demo administrator for **isolated local use only**. Disable or reconfigure any default administrator before publication; do not share passwords in docs. `npm run seed` resets data: run it only with a confirmed disposable database, never against existing real records. Do not publish databases containing real personal information, session data or unauthorized assets.
 
 ## Main features and stack
 
