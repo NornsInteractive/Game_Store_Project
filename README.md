@@ -1,6 +1,22 @@
-# CyberPulse Game Store
+# CyberPulse Game Store · 游戏目录原型
+
+[English](README.en.md) · 简体中文
 
 一个基于 `Node.js + Express + EJS + sql.js` 的游戏销售网站原型项目，风格参考 `stitch_game_portal_publishing_system` 目录中的模板，包含首页、游戏列表、游戏详情、新闻文章、用户登录注册、用户中心、后台管理等页面。
+
+## 谁适合用 / 先体验
+
+这是商城的**内容管理与界面原型**，不是完成支付、库存、订单与持久化生产数据保障的商用商店。只放有权展示和分发的游戏元数据、图片与内容；不要提供未经授权的下载地址。先用隔离数据库体验，不操作仓库内已存在的数据库：
+
+```bash
+git clone https://github.com/NornsInteractive/Game_Store_Project.git
+cd Game_Store_Project
+npm install
+```
+
+在项目根目录创建本地 `.env`，使用不同的测试数据库，例如 `DATABASE_PATH=./database/local-demo.db`，随机的 `SESSION_SECRET`，再运行 `npm run dev`。打开 http://localhost:3000/，观察演示目录，进入游戏详情，使用虚拟用户进行注册/评论；未创建实际订单或支付。
+
+首次启动空库会补齐示例数据。仓库已有 `database/store.db`，务必避免误用。**seed 会重置数据库，只在确定的可丢弃本地示例文件上执行。** 默认管理员信息仅用于隔离演示，公开部署前禁用/更改。不要上传含真实用户数据、会话或有版权争议的数据库文件。
 
 ## 功能概览
 
@@ -98,18 +114,13 @@ npm run dev
 http://localhost:3000
 ```
 
-### 4. 重置演示数据
+### 4. 重置演示数据（仅隔离本地可丢弃数据库）
 
 ```bash
 npm run seed
 ```
 
-默认管理员账号：
-
-```text
-邮箱：admin@cyberpulse.sys
-密码：admin123
-```
+初始示例管理员账号由种子脚本创建，仅限隔离本地演示。公开部署前应先关闭或重新配置默认管理员；不要在文档中传播密码。
 
 ## 运行机制说明
 
@@ -202,7 +213,7 @@ pm2 save
 
 ### 部署步骤
 
-1. 确保本地数据库 `database/store.db` 包含你需要的数据
+1. 仅在确认选定的目录数据有权公开、无私人记录及会话内容且存储副本已核验后，才准备只读展示部署。不要直接打包原有生产数据。
 2. 执行部署：
 
 ```bash
@@ -284,3 +295,11 @@ npx wrangler secret put SESSION_SECRET
 
 - `stitch_game_portal_publishing_system` 用于页面风格和结构参考
 - 其中的模板资源请按你的实际授权情况使用
+
+
+## 排查
+
+- 空页：核对 Node.js 版本、依赖和终端启动错误。
+- 数据没保存：Vercel 和 Workers 属于临时/只读展示限制；使用持久化存储才能支持正式后台。
+- 管理登录异常：确认运行环境、session secret 及权限。不要清空旧数据库解决。
+- 本 README 依据源码、现有配置与文档；未运行服务器、部署或修改数据库。
